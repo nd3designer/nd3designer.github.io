@@ -1,0 +1,46 @@
+// --- HUD : coordonnées qui suivent la souris dans le hero ---
+const coords = document.getElementById('coords');
+const coordsFooter = document.getElementById('coords-footer');
+const viewport = document.getElementById('viewport');
+
+if (viewport && coords) {
+  viewport.addEventListener('mousemove', (e) => {
+    const rect = viewport.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -4;
+    const z = (x * y).toFixed(2);
+    const text = `X ${x.toFixed(2)}  Y ${y.toFixed(2)}  Z ${z}`;
+    coords.textContent = text;
+    if (coordsFooter) coordsFooter.textContent = text.replace(/ {2}/g, ' · ');
+  });
+}
+
+// --- HUD : compteur de "temps de rendu" façon viewport 3D ---
+const clock = document.getElementById('clock');
+if (clock) {
+  const start = Date.now();
+  setInterval(() => {
+    const elapsed = Math.floor((Date.now() - start) / 1000);
+    const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+    const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+    const s = String(elapsed % 60).padStart(2, '0');
+    clock.textContent = `${h}:${m}:${s}`;
+  }, 1000);
+}
+
+// --- Filtres du portfolio ---
+const filters = document.querySelectorAll('.filter');
+const frames = document.querySelectorAll('.frame');
+
+filters.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    filters.forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    const target = btn.dataset.filter;
+
+    frames.forEach((frame) => {
+      const show = target === 'all' || frame.dataset.cat === target;
+      frame.hidden = !show;
+    });
+  });
+});
