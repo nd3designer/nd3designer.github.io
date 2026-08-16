@@ -197,6 +197,7 @@ ul,ol{list-style:none;}
   aspect-ratio:4/3;
   display:flex; align-items:flex-end;
   padding:1rem;
+  cursor:zoom-in;
 }
 .frame__tag{
   font-family:var(--mono); font-size:0.65rem; letter-spacing:0.1em;
@@ -306,4 +307,37 @@ ul,ol{list-style:none;}
   display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;
   padding:1.6rem 2.4rem; border-top:1px solid var(--border);
   font-family:var(--mono); font-size:0.68rem; color:var(--muted);
+}
+
+/* ==========================================================
+   LIGHTBOX (agrandissement des images)
+   ========================================================== */
+.lightbox{
+  position:fixed; inset:0; z-index:200;
+  background:rgba(10,11,13,0.92);
+  display:none; align-items:center; justify-content:center;
+  padding:3rem 1.5rem;
+  cursor:zoom-out;
+}
+.lightbox.is-open{display:flex;}
+.lightbox__img{
+  width:min(1100px, 92vw);
+  height:min(80vh, 750px);
+  background-size:cover;
+  background-position:center;
+  border:1px solid var(--border);
+  border-radius:2px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+.lightbox__close{
+  position:absolute; top:1.6rem; right:1.8rem;
+  background:transparent; border:1px solid var(--border);
+  color:var(--text); width:2.4rem; height:2.4rem;
+  border-radius:2px; cursor:pointer; font-size:1rem;
+  transition:border-color .2s, color .2s;
+}
+.lightbox__close:hover{border-color:var(--cyan); color:var(--cyan);}
+
+@media (max-width:640px){
+  .lightbox__img{height:min(70vh, 600px);}
 }

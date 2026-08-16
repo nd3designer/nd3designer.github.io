@@ -44,3 +44,40 @@ filters.forEach((btn) => {
     });
   });
 });
+
+// --- Lightbox : agrandir une image du portfolio au clic ---
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+const vizBlocks = document.querySelectorAll('.frame__viz');
+
+function openLightbox(bg) {
+  lightboxImg.style.background = bg;
+  lightbox.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+vizBlocks.forEach((el) => {
+  el.addEventListener('click', () => {
+    const computed = window.getComputedStyle(el);
+    const bg = el.style.backgroundImage
+      ? `${el.style.backgroundImage} center / cover no-repeat`
+      : `${computed.backgroundImage} center / cover no-repeat, ${computed.backgroundColor}`;
+    openLightbox(bg);
+  });
+});
+
+if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+if (lightbox) {
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
