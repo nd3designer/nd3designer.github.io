@@ -53,12 +53,14 @@ const vizBlocks = document.querySelectorAll('.frame__viz');
 
 function openLightbox(bg) {
   lightboxImg.style.background = bg;
+  lightboxImg.classList.remove('is-zoomed');
   lightbox.classList.add('is-open');
   document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
   lightbox.classList.remove('is-open');
+  lightboxImg.classList.remove('is-zoomed');
   document.body.style.overflow = '';
 }
 
@@ -81,3 +83,23 @@ if (lightbox) {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
+
+// --- Zoom : clic sur l'image agrandie pour zoomer, la souris déplace le cadrage ---
+if (lightboxImg) {
+  lightboxImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lightboxImg.classList.toggle('is-zoomed');
+  });
+
+  lightboxImg.addEventListener('mousemove', (e) => {
+    if (!lightboxImg.classList.contains('is-zoomed')) return;
+    const rect = lightboxImg.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    lightboxImg.style.backgroundPosition = `${x}% ${y}%`;
+  });
+
+  lightboxImg.addEventListener('mouseleave', () => {
+    lightboxImg.style.backgroundPosition = 'center';
+  });
+}

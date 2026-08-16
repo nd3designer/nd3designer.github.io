@@ -328,6 +328,12 @@ ul,ol{list-style:none;}
   border:1px solid var(--border);
   border-radius:2px;
   box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  cursor:zoom-in;
+  transition:background-size .15s ease;
+}
+.lightbox__img.is-zoomed{
+  cursor:zoom-out;
+  background-size:220%;
 }
 .lightbox__close{
   position:absolute; top:1.6rem; right:1.8rem;
